@@ -14,7 +14,7 @@ interface FilterState {
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   'Backpack': <Backpack size={20} />,
-  // 'Belt': <Belt size={20} />,
+  'Belt': <Backpack size={20} />,
   'Block Heel': <Backpack size={20} />,
   'Boot': <Backpack size={20} />,
 };
@@ -56,7 +56,7 @@ function CollapsibleSection({ title, isOpen, onToggle, children }: CollapsibleSe
         onClick={onToggle}
         className="flex items-center justify-between w-full hover:text-blue-600 transition"
       >
-        <h3 className="font-bold text-base">{title}</h3>
+        <h3 className="font-bold text-sm">{title}</h3>
         {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
       </button>
       {isOpen && <div className="mt-4">{children}</div>}
@@ -160,7 +160,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
   };
 
   return (
-    <div className="h-screen overflow-y-auto space-y-0">
+    <div className="h-screen overflow-y-auto space-y-0 scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
       {/* Categories Filter */}
       <CollapsibleSection
         title="Categories"
@@ -179,7 +179,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
               }`}
             >
               <span className="text-gray-700">{CATEGORY_ICONS[cat]}</span>
-              <span className="text-sm font-medium">{cat}</span>
+              <span className="text-xs font-medium">{cat}</span>
             </button>
           ))}
         </div>
@@ -192,13 +192,13 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
                 <button
                   key={`extra-${idx}`}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`flex items-center justify-center gap-2 p-3 border-2 rounded transition ${
+                  className={`flex items-center justify-center gap-2 p-2 border-2 rounded transition text-xs ${
                     filter.categories.includes(cat)
                       ? 'border-blue-600 bg-blue-50'
                       : 'border-gray-300 hover:border-blue-400'
                   }`}
                 >
-                  <span className="text-sm font-medium capitalize">{cat.replace('-', ' ')}</span>
+                  <span className="text-xs font-medium capitalize">{cat.replace('-', ' ')}</span>
                 </button>
               ))}
           </div>
@@ -207,7 +207,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
         {categories.length > PRIMARY_CATEGORIES.length && (
           <button
             onClick={() => setShowMoreCategories(!showMoreCategories)}
-            className="text-blue-600 text-sm mt-3 hover:underline"
+            className="text-blue-600 text-xs mt-3 hover:underline"
           >
             {showMoreCategories ? '- Show Less' : '+ Show More'}
           </button>
@@ -242,7 +242,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
               <button
                 key={`hidden-${idx}`}
                 onClick={() => handleSizeChange(size)}
-                className={`p-2 border-2 rounded transition font-medium ${
+                className={`p-1 border-2 rounded transition text-xs font-medium ${
                   filter.sizes.includes(size)
                     ? 'border-blue-600 bg-blue-50 text-blue-600'
                     : 'border-gray-300 hover:border-blue-400'
@@ -288,7 +288,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
                   className="hidden"
                 />
               </label>
-              <span className="text-xs text-center mt-1">{color.name}</span>
+              <span className="text-[10px] text-center mt-1">{color.name}</span>
             </div>
           ))}
         </div>
@@ -312,7 +312,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
                 onChange={() => handleBrandChange(brand)}
                 className="w-4 h-4"
               />
-              <span className="text-sm">{brand}</span>
+              <span className="text-xs">{brand}</span>
             </label>
           ))}
         </div>
@@ -336,7 +336,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
                 onChange={() => handleGenderChange(gender)}
                 className="w-4 h-4"
               />
-              <span className="text-sm">{gender}</span>
+              <span className="text-xs">{gender}</span>
             </label>
           ))}
         </div>
@@ -349,13 +349,13 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
         onToggle={() => toggleSection('price')}
       >
         <div className="space-y-4">
-          <div className="flex justify-between text-sm font-semibold mb-4">
+          <div className="flex justify-between text-xs font-semibold mb-4">
             <span>Min: ${filter.priceRange[0]}</span>
             <span>Max: ${filter.priceRange[1]}</span>
           </div>
           
           <div className="relative h-2">
-            <div className="absolute w-full h-2 bg-gray-200 rounded top-0"></div>
+            <div className="absolute w-full h-2 bg-white rounded top-0"></div>
             <div
               className="absolute h-2 bg-yellow-600 rounded"
               style={{
@@ -381,7 +381,7 @@ export default function FilterSidebar({ categories }: { categories: string[] }) 
             />
           </div>
           
-          <div className="text-sm text-gray-600 mt-4">
+          <div className="text-xs text-gray-600 mt-4">
             Price Range: ${filter.priceRange[0]} - ${filter.priceRange[1]}
           </div>
         </div>

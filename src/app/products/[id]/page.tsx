@@ -93,7 +93,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
         <div className="lg:col-span-7 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {product.images.map((img: string, idx: number) => (
-              <div key={idx} className="relative aspect-[4/5] bg-gray-50 border border-gray-100 overflow-hidden">
+              <div key={idx} className="relative aspect-[4/5] bg-white border border-gray-100 overflow-hidden">
                 <Image 
                   src={img} 
                   alt={product.title} 
@@ -153,9 +153,9 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <div className="flex items-center border-2 border-black h-12">
-                <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 hover:bg-gray-100"><Minus className="w-3 h-3" /></button>
+                <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 hover:bg-white"><Minus className="w-3 h-3" /></button>
                 <span className="px-3 font-black text-base min-w-[40px] text-center">{quantity}</span>
-                <button onClick={() => setQuantity(quantity + 1)} className="px-4 hover:bg-gray-100"><Plus className="w-3 h-3" /></button>
+                <button onClick={() => setQuantity(quantity + 1)} className="px-4 hover:bg-white"><Plus className="w-3 h-3" /></button>
               </div>
               <button 
                 onClick={handleAddToCart}
@@ -181,8 +181,8 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
             </details>
             
             <div className="grid grid-cols-2 gap-4 text-[10px] font-bold uppercase tracking-widest text-gray-400">
-              <div className="bg-gray-50 p-3 rounded">Shipping: {product.shippingInformation}</div>
-              <div className="bg-gray-50 p-3 rounded">Return: {product.returnPolicy}</div>
+              <div className="bg-white p-3 rounded">Shipping: {product.shippingInformation}</div>
+              <div className="bg-white p-3 rounded">Return: {product.returnPolicy}</div>
             </div>
           </div>
         </div>

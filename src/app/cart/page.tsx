@@ -36,7 +36,7 @@ export default function CartPage() {
         <div className="lg:col-span-2 space-y-4">
           {items.map((item) => (
             <div key={item.id} className="bg-white p-4 rounded-lg shadow flex gap-4 items-center">
-              <div className="relative w-20 h-20 bg-gray-100 rounded overflow-hidden flex-shrink-0">
+              <div className="relative w-20 h-20 bg-white rounded overflow-hidden flex-shrink-0">
                 <Image 
                   src={item.thumbnail || item.images?.[0] || 'https://dummyjson.com/products/80'} 
                   alt={item.title} 
@@ -54,14 +54,14 @@ export default function CartPage() {
               <div className="flex items-center gap-3">
                 <button 
                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                  className="p-1 rounded bg-gray-100 hover:bg-gray-200"
+                  className="p-1 rounded bg-white hover:bg-white"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
                 <span className="w-8 text-center font-medium">{item.quantity}</span>
                 <button 
                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                  className="p-1 rounded bg-gray-100 hover:bg-gray-200"
+                  className="p-1 rounded bg-white hover:bg-white"
                 >
                   <Plus className="w-4 h-4" />
                 </button>

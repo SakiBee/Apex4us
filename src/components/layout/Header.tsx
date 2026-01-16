@@ -76,7 +76,7 @@ export default function Header() {
         <div className={`absolute left-0 top-0 h-full w-[80%] max-w-sm bg-white shadow-2xl transition-transform duration-500 transform ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'} flex flex-col`}>
           <div className="p-6 flex justify-between items-center border-b">
             <span className="font-black italic text-xl">MENU</span>
-            <button onClick={() => setIsMenuOpen(false)} className="p-2 hover:bg-gray-100 rounded-full"><X /></button>
+            <button onClick={() => setIsMenuOpen(false)} className="p-2 hover:bg-white rounded-full"><X /></button>
           </div>
           
           <div className="flex-1 overflow-y-auto">
@@ -99,7 +99,7 @@ export default function Header() {
             </nav>
 
             {/* Top Utility Items (Integrated at bottom of Mobile Menu) */}
-            <div className="bg-gray-50 p-6 space-y-4">
+            <div className="bg-white p-6 space-y-4">
               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Help & Settings</p>
               <ul className="space-y-4">
                 {UTILITY_LINKS.map((link) => (
@@ -138,7 +138,7 @@ export default function Header() {
 
       <header className={`fixed top-0 left-0 w-full z-[100] transition-transform duration-500 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
         {/* TOP UTILITY BAR (Desktop Only) */}
-        <div className={`bg-gray-100 transition-all duration-300 overflow-hidden hidden lg:block ${isAtTop ? 'h-8' : 'h-0'}`}>
+        <div className={`bg-white transition-all duration-300 overflow-hidden hidden lg:block ${isAtTop ? 'h-8' : 'h-0'}`}>
           <div className="container mx-auto px-6 lg:px-20 h-full flex items-center justify-end">
             <ul className="flex items-center text-[10px] font-bold text-gray-900 gap-4 uppercase tracking-tighter">
               {UTILITY_LINKS.map(link => (
@@ -155,7 +155,7 @@ export default function Header() {
           <div className="container mx-auto px-4 lg:px-20 h-16 lg:h-20 flex items-center justify-between relative">
             
             {/* Mobile Menu Trigger */}
-            <button className="lg:hidden p-2 -ml-2 hover:bg-gray-50 rounded-lg transition-colors" onClick={() => setIsMenuOpen(true)}>
+            <button className="lg:hidden p-2 -ml-2 hover:bg-white rounded-lg transition-colors" onClick={() => setIsMenuOpen(true)}>
               <Menu className="w-6 h-6" />
             </button>
 
