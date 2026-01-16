@@ -68,18 +68,20 @@ npm run lint
 ```
 src/
 ├── app/                    # Next.js App Router pages
-│   ├── layout.tsx         # Root layout
-│   ├── page.tsx           # Home page
-│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout with white background
+│   ├── page.tsx           # Home page (redirects to /products)
+│   ├── globals.css        # Global styles with scrollbar hiding
 │   ├── cart/              # Cart page route
 │   └── products/          # Products page route with [id] dynamic route
 ├── components/            # Reusable React components
 │   ├── layout/            # Layout components (Header, etc.)
 │   ├── products/          # Product-specific components
-│   │   ├── AddToCartButton.tsx      # Add to cart button with quantity
-│   │   ├── FilterSidebar.tsx        # Advanced filter sidebar
-│   │   ├── InfiniteProductGrid.tsx  # Infinite scroll grid
-│   │   └── ProductCard.tsx          # Individual product card
+│   │   ├── AddToCartButton.tsx         # Add to cart button with quantity
+│   │   ├── FilterSidebar.tsx           # Advanced filter sidebar (scrollable, compact)
+│   │   ├── InfiniteProductGrid.tsx     # Infinite scroll grid
+│   │   ├── ProductCard.tsx             # Individual product card with hover shadow
+│   │   ├── PromoBar.tsx                # Promotional bar with filter toggle
+│   │   └── ProductsLayout.tsx          # Client layout managing sidebar visibility
 │   └── ui/                # Generic UI components
 ├── lib/                   # Utility functions
 │   └── api.ts            # API fetch functions for DummyJSON
@@ -110,37 +112,61 @@ src/
 ### Key Components
 
 #### FilterSidebar.tsx
-- **Purpose**: Multi-category filter interface
+- **Purpose**: Multi-category filter interface with collapsible sections
 - **Features**:
   - Collapsible filter sections with light-gray dividers
-  - Categories, sizes, colors (checkbox-sized), brands, gender filters
-  - Dual-handle price range slider (min left, max right on single bar)
-  - Scrollable sidebar for all content
+  - Categories, sizes (compact), colors (checkbox-sized), brands, gender filters
+  - Dual-handle price range slider on a single bar (min left, max right)
+  - Scrollable sidebar (hidden scrollbar for clean UI)
   - Clear all filters button
-- **State**: Manages filter selections with URL sync
+  - Responsive and optimized for small screens
+- **State**: Manages filter selections with URL query parameters
+
+#### PromoBar.tsx
+- **Purpose**: Top promotional bar with filter toggle and sort options
+- **Features**:
+  - **Left section**: Filter toggle button (shows/hides FilterSidebar) with slider icon
+  - **Middle section**: Large promotional text ("Up to 60% off")
+  - **Right section**: Sort dropdown (New Arrival, Price: Low to High, etc.)
+  - Full viewport width spanning across all sections
+  - Button moves to center when sidebar is hidden
+- **State**: Receives filter visibility state from ProductsLayout
+
+#### ProductsLayout.tsx
+- **Purpose**: Client-side layout managing sidebar visibility state
+- **Features**:
+  - Manages show/hide state for FilterSidebar
+  - Conditionally renders sidebar based on state
+  - Passes toggle callback to PromoBar
+  - Maintains responsive layout with full-width content when sidebar is hidden
+- **State**: Manages `showFilter` boolean state
 
 #### InfiniteProductGrid.tsx
-- **Purpose**: Display products with infinite scroll
+- **Purpose**: Display products with infinite scroll pagination
 - **Features**:
-  - Responsive grid layout
+  - Responsive grid layout (1-4 columns based on screen size)
   - Lazy loading via Intersection Observer
-  - Pagination with skip/limit params
-  - Dynamic product loading
+  - Pagination with skip/limit parameters
+  - Dynamic product loading on scroll
+  - Featured product styles for visual hierarchy
 
 #### ProductCard.tsx
-- **Purpose**: Individual product display
+- **Purpose**: Individual product card display
 - **Features**:
-  - Product image, name, price
-  - Star rating display
-  - Add to cart integration
+  - Product image with hover shadow effect (black overlay at 30% opacity)
+  - Product title, category, and price
+  - Compact text sizing for better visual hierarchy
+  - Click-through to product details page
+  - Smooth hover transitions
 
 #### useCartStore.ts
-- **Purpose**: Global cart state management
+- **Purpose**: Global cart state management using Zustand
 - **Features**:
-  - Add/remove products
+  - Add/remove products from cart
   - Update quantities
   - Calculate total price
-  - Persist to localStorage
+  - Persist cart to localStorage
+  - Survive page refreshes
 
 ---
 
@@ -163,13 +189,23 @@ src/
 4. **Performance**:
    - No caching strategy for API responses beyond client-side rendering
    - Infinite scroll loads all products without total count awareness
-5. **Mobile Optimization**: Basic responsive design; may not be fully optimized for very small screens
+5. **Mobile Optimization**: Basic responsive design; sidebar toggle helps on small screens but not fully optimized
 6. **Accessibility**: Limited ARIA labels and keyboard navigation support
 7. **Price Filter**: Static range (0-1000); doesn't reflect actual product price ranges
 8. **Color Filter**: Hardcoded color list; doesn't fetch from API
 9. **Inventory**: No stock tracking or availability checks
 10. **Analytics**: No tracking, logging, or error monitoring
 11. **Testing**: No unit or E2E tests included
+12. **Sort Functionality**: Sort dropdown is UI-only; sorting logic not yet implemented
+
+### UI/UX Features
+
+- **Clean White Design**: Entire application uses white backgrounds for a minimal aesthetic
+- **Compact Sizing**: All text and components are optimized for space efficiency
+- **Hidden Scrollbars**: Sidebar scrolls smoothly without showing scrollbars
+- **Hover Effects**: Products display dark shadow overlay on hover for better interactivity
+- **Responsive Sidebar**: Toggle button to hide/show filters on demand, expanding content area
+- **Promotional Bar**: Eye-catching promo section that spans full viewport width
 
 ### Browser Compatibility
 
