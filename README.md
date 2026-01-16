@@ -181,33 +181,5 @@ src/
 5. **Responsive Design**: Assumes modern browsers with CSS Grid/Flexbox support
 6. **Image Hosting**: Product images are served from DummyJSON's external URLs
 
-### Limitations
-
-1. **Backend Integration**: Currently reads-only from DummyJSON; no real order processing or checkout
-2. **Search Functionality**: Basic keyword search only; no advanced search or filters synced with URL
-3. **Authentication**: No user accounts, login, or personalized features
-4. **Performance**:
-   - No caching strategy for API responses beyond client-side rendering
-   - Infinite scroll loads all products without total count awareness
-5. **Mobile Optimization**: Basic responsive design; sidebar toggle helps on small screens but not fully optimized
-6. **Accessibility**: Limited ARIA labels and keyboard navigation support
-7. **Price Filter**: Static range (0-1000); doesn't reflect actual product price ranges
-8. **Color Filter**: Hardcoded color list; doesn't fetch from API
-9. **Inventory**: No stock tracking or availability checks
-10. **Analytics**: No tracking, logging, or error monitoring
-11. **Testing**: No unit or E2E tests included
-12. **Sort Functionality**: Sort dropdown is UI-only; sorting logic not yet implemented
-
-### UI/UX Features
-
-- **Clean White Design**: Entire application uses white backgrounds for a minimal aesthetic
-- **Compact Sizing**: All text and components are optimized for space efficiency
-- **Hidden Scrollbars**: Sidebar scrolls smoothly without showing scrollbars
-- **Hover Effects**: Products display dark shadow overlay on hover for better interactivity
-- **Responsive Sidebar**: Toggle button to hide/show filters on demand, expanding content area
-- **Promotional Bar**: Eye-catching promo section that spans full viewport width
-
-### Browser Compatibility
-
-- **Modern browsers**: Chrome, Firefox, Safari, Edge (latest versions)
+rome, Firefox, Safari, Edge (latest versions)
 - **CSS Support**: Tailwind CSS 4 requires modern CSS features (not IE11 compatible)
